@@ -19,8 +19,9 @@ import { createEnrollmentRoutes } from './routes/enrollmentRoutes.js';
 
 /**
  * Builds and configures the Express application with wired Clean Architecture dependencies.
+ * Accepts optional repository overrides for testing.
  */
-export function createApp() {
+export function createApp(deps = {}) {
   const app = express();
 
   app.use(helmet());
@@ -32,9 +33,9 @@ export function createApp() {
   });
 
   // Composition root: infrastructure -> application -> interfaces
-  const userRepository = new MongooseUserRepository();
-  const courseRepository = new MongooseCourseRepository();
-  const enrollmentRepository = new MongooseEnrollmentRepository();
+  const userRepository = deps.userRepository || new MongooseUserRepository();
+  const courseRepository = deps.courseRepository || new MongooseCourseRepository();
+  const enrollmentRepository = deps.enrollmentRepository || new MongooseEnrollmentRepository();
 
   const authService = new AuthService(userRepository, {
     secret: env.jwtSecret,
