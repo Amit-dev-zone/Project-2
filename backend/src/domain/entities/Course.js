@@ -52,9 +52,10 @@ export class Course {
   }
 
   /**
-   * Returns course syllabus without protected video URLs or quiz answer keys.
+   * Returns course syllabus sorted by order without protected video URLs or quiz answer keys.
    */
   toPublicSyllabus() {
+    const sortedChapters = [...this.chapters].sort((a, b) => a.order - b.order);
     return {
       id: this.id,
       title: this.title,
@@ -62,16 +63,18 @@ export class Course {
       instructorId: this.instructorId,
       totalLessons: this.totalLessons,
       isPublished: this.isPublished,
-      chapters: this.chapters.map((chapter) => ({
+      chapters: sortedChapters.map((chapter) => ({
         id: chapter.id,
         title: chapter.title,
         order: chapter.order,
-        lessons: (chapter.lessons || []).map((lesson) => ({
-          id: lesson.id,
-          title: lesson.title,
-          type: lesson.type,
-          order: lesson.order,
-        })),
+        lessons: [...(chapter.lessons || [])]
+          .sort((a, b) => a.order - b.order)
+          .map((lesson) => ({
+            id: lesson.id,
+            title: lesson.title,
+            type: lesson.type,
+            order: lesson.order,
+          })),
       })),
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,
