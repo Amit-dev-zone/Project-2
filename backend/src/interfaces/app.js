@@ -13,9 +13,11 @@ import { MongooseUserRepository } from '../infrastructure/repositories/MongooseU
 import { createAuthController } from './controllers/authController.js';
 import { createCourseController } from './controllers/courseController.js';
 import { createEnrollmentController } from './controllers/enrollmentController.js';
+import { createInstructorCourseController } from './controllers/instructorCourseController.js';
 import { createAuthRoutes } from './routes/authRoutes.js';
 import { createCourseRoutes } from './routes/courseRoutes.js';
 import { createEnrollmentRoutes } from './routes/enrollmentRoutes.js';
+import { createInstructorRoutes } from './routes/instructorRoutes.js';
 
 /**
  * Builds and configures the Express application with wired Clean Architecture dependencies.
@@ -47,10 +49,12 @@ export function createApp(deps = {}) {
   const authController = createAuthController(authService);
   const courseController = createCourseController(courseService);
   const enrollmentController = createEnrollmentController(enrollmentService);
+  const instructorCourseController = createInstructorCourseController(courseService);
 
   app.use('/api/auth', createAuthRoutes(authController));
   app.use('/api/courses', createCourseRoutes(courseController, enrollmentController));
   app.use('/api/enrollments', createEnrollmentRoutes(enrollmentController));
+  app.use('/api/instructor', createInstructorRoutes(instructorCourseController));
 
   // Centralized error handling for Zod validation, CastError, and AppError
   app.use((err, _req, res, _next) => {
