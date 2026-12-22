@@ -19,6 +19,14 @@ export class MongooseUserRepository {
     return toDomainUser(doc);
   }
 
+  async findByIds(ids) {
+    if (!ids || ids.length === 0) return [];
+    const docs = await UserModel.find({ _id: { $in: ids } })
+      .select('name email role createdAt')
+      .lean();
+    return docs.map(toDomainUser);
+  }
+
   async findByEmail(email) {
     const doc = await UserModel.findOne({ email: email.trim().toLowerCase() }).lean();
     return toDomainUser(doc);

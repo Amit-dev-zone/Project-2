@@ -71,10 +71,19 @@ const createCourseSchema = z.object({
 const updateCourseSchema = createCourseSchema.partial();
 
 /**
- * Factory creating Express controller handlers for instructor curriculum management.
+ * Factory creating Express controller handlers for instructor curriculum management and analytics.
  */
-export function createInstructorCourseController(courseService) {
+export function createInstructorCourseController(courseService, analyticsService) {
   return {
+    listCourses: async (req, res, next) => {
+      try {
+        const courses = await courseService.listInstructorCourses(req.user.id);
+        return res.status(200).json({ courses });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
     createCourse: async (req, res, next) => {
       try {
         const input = createCourseSchema.parse(req.body);
@@ -99,6 +108,15 @@ export function createInstructorCourseController(courseService) {
         const input = updateCourseSchema.parse(req.body);
         const course = await courseService.updateCourse(req.user.id, req.params.id, input);
         return res.status(200).json({ course });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    getAnalytics: async (req, res, next) => {
+      try {
+        const analytics = await analyticsService.getCourseAnalytics(req.user.id, req.params.id);
+        return res.status(200).json({ analytics });
       } catch (err) {
         return next(err);
       }

@@ -40,6 +40,13 @@ export class CourseService {
   }
 
   /**
+   * Lists all courses (draft and published) created by an instructor.
+   */
+  async listInstructorCourses(instructorId) {
+    return this.courseRepository.findByInstructor(String(instructorId));
+  }
+
+  /**
    * Returns full course details (including media URLs and quiz keys) for the owning instructor.
    */
   async getInstructorCourseById(instructorId, courseId) {

@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { ZodError } from 'zod';
+import { AnalyticsService } from '../application/services/AnalyticsService.js';
 import { AuthService } from '../application/services/AuthService.js';
 import { CourseService } from '../application/services/CourseService.js';
 import { EnrollmentService } from '../application/services/EnrollmentService.js';
@@ -45,11 +46,19 @@ export function createApp(deps = {}) {
   });
   const courseService = new CourseService(courseRepository);
   const enrollmentService = new EnrollmentService(enrollmentRepository, courseRepository);
+  const analyticsService = new AnalyticsService(
+    courseRepository,
+    enrollmentRepository,
+    userRepository
+  );
 
   const authController = createAuthController(authService);
   const courseController = createCourseController(courseService);
   const enrollmentController = createEnrollmentController(enrollmentService);
-  const instructorCourseController = createInstructorCourseController(courseService);
+  const instructorCourseController = createInstructorCourseController(
+    courseService,
+    analyticsService
+  );
 
   app.use('/api/auth', createAuthRoutes(authController));
   app.use('/api/courses', createCourseRoutes(courseController, enrollmentController));
