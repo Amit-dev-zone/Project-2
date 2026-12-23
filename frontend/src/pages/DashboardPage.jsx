@@ -1,7 +1,12 @@
 import { useAuth } from '../context/AuthContext.jsx';
+import { InstructorDashboardPage } from './InstructorDashboardPage.jsx';
 
 export function DashboardPage() {
   const { user, logout } = useAuth();
+
+  if (user?.role === 'instructor') {
+    return <InstructorDashboardPage />;
+  }
 
   return (
     <section className="dashboard-card">
@@ -14,11 +19,7 @@ export function DashboardPage() {
           Log Out
         </button>
       </div>
-      <p>
-        {user?.role === 'instructor'
-          ? 'Instructor Portal — Curriculum Builder and Enrollment Analytics will appear here.'
-          : 'Student Learning Portal — Course Catalog and Linear Course Player will appear here.'}
-      </p>
+      <p>Student Learning Portal — Course Catalog and Linear Course Player will appear here.</p>
     </section>
   );
 }
