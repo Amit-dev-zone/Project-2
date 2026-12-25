@@ -79,6 +79,14 @@ export function InstructorDashboardPage() {
                   {course.chapters?.length || 0} chapters · {course.totalLessons || 0} lessons
                 </p>
               </div>
+              <div className="course-row-actions">
+                <Link
+                  to={`/instructor/courses/${course.id}/analytics`}
+                  className="secondary-btn"
+                >
+                  View Analytics
+                </Link>
+              </div>
             </article>
           ))}
         </div>

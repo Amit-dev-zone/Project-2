@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { CourseAnalyticsPage } from './pages/CourseAnalyticsPage.jsx';
 import { CourseBuilderPage } from './pages/CourseBuilderPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
@@ -32,6 +33,14 @@ export function App() {
               element={
                 <ProtectedRoute allowedRoles={['instructor']}>
                   <CourseBuilderPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/instructor/courses/:courseId/analytics"
+              element={
+                <ProtectedRoute allowedRoles={['instructor']}>
+                  <CourseAnalyticsPage />
                 </ProtectedRoute>
               }
             />
